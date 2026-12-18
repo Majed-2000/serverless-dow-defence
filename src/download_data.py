@@ -9,11 +9,11 @@ Dataset B: Azure Functions 2019 trace, Shahrad et al. (USENIX ATC 2020), CC-BY.
 Dataset C: Azure Functions 2021 invocation trace, Zhang et al. (SOSP 2021), CC-BY.
 The datasets are not redistributed in this repository; this script fetches them from their official sources.
 """
-import hashlib, os, subprocess, sys
+import hashlib, os, shutil, subprocess, sys, zipfile
 
 SOURCES = {
     "data/ortega_dow.csv": (
-        "https://data.mendeley.com/public-files/datasets/g8g9vdxyvn/files/5505332d-8e1c-43df-a2b4-3e43d951f3d7/file_downloaded",
+        "https://data.mendeley.com/public-api/zip/g8g9vdxyvn/download/1",
         "6b71618fda821ea3b03922205f4a2946"),
     "data/azure2019.tar.xz": (
         "https://github.com/Azure/AzurePublicDataset/releases/download/dataset-functions-2019/azurefunctions_dataset2019_azurefunctions-dataset2019.tar.xz",
@@ -32,8 +32,17 @@ def md5(path):
 
 
 def fetch(path, url):
-    if not os.path.exists(path) or os.path.getsize(path) < 1000:
-        subprocess.run(["wget", "-q", "--user-agent=Mozilla/5.0", "-O", path, url], check=True)
+    if os.path.exists(path) and os.path.getsize(path) >= 1000:
+        return
+    # Mendeley refuses direct file links from scripts, so Dataset A comes from the "download all" archive.
+    target = path + ".zip" if "/public-api/zip/" in url else path
+    subprocess.run(["wget", "-q", "--user-agent=Mozilla/5.0", "-O", target, url], check=True)
+    if target != path:
+        with zipfile.ZipFile(target) as z:
+            name = next(n for n in z.namelist() if n.endswith(".csv"))
+            with z.open(name) as src, open(path, "wb") as dst:
+                shutil.copyfileobj(src, dst)
+        os.remove(target)
 
 
 def main():
