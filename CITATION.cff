@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Cost-Aware Detection and Mitigation of Low-Rate Denial-of-Wallet Attacks in Serverless Applications: code and experiments"
+type: software
+authors:
+  - family-names: Hemayatullah
+    given-names: Majed Ahmed
+    affiliation: "College of Computers and Information Technology, Taif University"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+  - family-names: Alshamrani
+    given-names: Sultan
+    affiliation: "College of Computers and Information Technology, Taif University"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+repository-code: "https://github.com/Majed-2000/serverless-dow-defence"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-19"
+keywords:
+  - denial of wallet
+  - serverless computing
+  - function as a service
+  - cloud security
+  - cost-aware anomaly detection
