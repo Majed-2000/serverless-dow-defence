@@ -2,6 +2,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Majed-2000/serverless-dow-defence/blob/main/notebooks/reproduce.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25400105.svg)](https://doi.org/10.5281/zenodo.25400105)
 
 Code and experiment harness for the research on low-rate **Denial-of-Wallet (DoW)** attacks against
 pay-per-use serverless platforms (Function-as-a-Service). The repository reproduces every table and
