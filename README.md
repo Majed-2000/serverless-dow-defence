@@ -59,7 +59,7 @@ python src/azure_exp.py az19 10          # dataset B, 10 seeds
 python src/make_tables.py                # tables (CSV) and figure (PNG) in results/
 ```
 
-Dataset C (optional, needs `unrar` or `7z`):
+Dataset C (optional, needs `pip install unrar-cffi`, or the `unrar` or `7z` tools):
 
 ```bash
 python src/download_data.py --azure2021

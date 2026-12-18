@@ -20,7 +20,8 @@ SOURCES = {
         "6483c35bbbe17774376c2992038be5b5"),
 }
 AZ21 = ("data/azure2021.rar",
-        "https://github.com/Azure/AzurePublicDataset/raw/master/data/AzureFunctionsInvocationTraceForTwoWeeksJan2021.rar")
+        "https://github.com/Azure/AzurePublicDataset/raw/master/data/AzureFunctionsInvocationTraceForTwoWeeksJan2021.rar",
+        "7b224a603706b80baccc866970892c4c")
 
 
 def md5(path):
@@ -58,8 +59,12 @@ def main():
     subprocess.run(["tar", "-xJf", "data/azure2019.tar.xz", "-C", "data/t2019"], check=True)
     print("Azure 2019 files:", len(os.listdir("data/t2019")))
     if "--azure2021" in sys.argv:
-        fetch(*AZ21)
-        print(f"{AZ21[0]:24s} {os.path.getsize(AZ21[0]) / 1e6:7.1f} MB  (run src/azure21_prep.py next)")
+        path, url, expected = AZ21
+        fetch(path, url)
+        h = md5(path)
+        status = "verified" if h == expected else "MISMATCH"
+        ok &= h == expected
+        print(f"{path:24s} {os.path.getsize(path) / 1e6:7.1f} MB  MD5 {h}  {status}  (run src/azure21_prep.py next)")
     if not ok:
         sys.exit("Checksum mismatch: the downloaded data differ from the data used in the paper.")
 

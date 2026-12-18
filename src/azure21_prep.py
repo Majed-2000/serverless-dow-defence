@@ -3,7 +3,9 @@
 Extracts data/azure2021.rar (downloaded by `python src/download_data.py --azure2021`) and writes
 data/azure2021.parquet with the columns app, func, end_timestamp, duration (seconds), which is the
 input expected by `python src/azure_exp.py az21`.
-Requires `unrar` or `7z` on the PATH (on Colab: `!apt-get -qq install unrar`).
+The archive is RAR5, which some 7-Zip builds cannot open. The script uses the Python
+wrapper of the official UnRAR library (`pip install unrar-cffi`) and falls back to the
+`unrar` or `7z` command-line tools.
 """
 import glob, os, shutil, subprocess
 import pandas as pd
@@ -13,12 +15,25 @@ OUT_DIR = "data/t2021"
 OUT = os.environ.get("AZ21_PATH", "data/azure2021.parquet")
 
 os.makedirs(OUT_DIR, exist_ok=True)
-if shutil.which("unrar"):
+try:
+    from unrar.cffi import rarfile  # pip install unrar-cffi
+    with rarfile.RarFile(RAR) as rf:
+        for name in rf.namelist():
+            if name.endswith((".txt", ".csv")):
+                target = os.path.join(OUT_DIR, os.path.basename(name))
+                with open(target, "wb") as out:
+                    out.write(rf.read(name))
+    extracted = True
+except ImportError:
+    extracted = False
+if extracted:
+    pass
+elif shutil.which("unrar"):
     subprocess.run(["unrar", "x", "-o+", "-idq", RAR, OUT_DIR + "/"], check=True)
 elif shutil.which("7z"):
     subprocess.run(["7z", "x", "-y", f"-o{OUT_DIR}", RAR], check=True, stdout=subprocess.DEVNULL)
 else:
-    raise SystemExit("Install unrar or 7z to extract the Azure 2021 archive.")
+    raise SystemExit("Install unrar-cffi (pip install unrar-cffi), unrar or 7z to extract the Azure 2021 archive.")
 
 files = [f for f in glob.glob(f"{OUT_DIR}/**/*", recursive=True) if f.endswith((".txt", ".csv"))]
 if not files:
