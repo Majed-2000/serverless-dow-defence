@@ -17,12 +17,12 @@ OUT = os.environ.get("AZ21_PATH", "data/azure2021.parquet")
 os.makedirs(OUT_DIR, exist_ok=True)
 try:
     from unrar.cffi import rarfile  # pip install unrar-cffi
-    with rarfile.RarFile(RAR) as rf:
-        for name in rf.namelist():
-            if name.endswith((".txt", ".csv")):
-                target = os.path.join(OUT_DIR, os.path.basename(name))
-                with open(target, "wb") as out:
-                    out.write(rf.read(name))
+    rf = rarfile.RarFile(RAR)  # this class is not a context manager
+    for name in rf.namelist():
+        if name.endswith((".txt", ".csv")):
+            target = os.path.join(OUT_DIR, os.path.basename(name))
+            with open(target, "wb") as out:
+                out.write(rf.read(name))
     extracted = True
 except ImportError:
     extracted = False
