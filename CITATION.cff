@@ -14,7 +14,7 @@ authors:
 doi: "10.5281/zenodo.25400105"
 repository-code: "https://github.com/Majed-2000/serverless-dow-defence"
 license: MIT
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-19"
 keywords:
   - denial of wallet
